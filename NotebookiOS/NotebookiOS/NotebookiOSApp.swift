@@ -1,32 +1,21 @@
-//
-//  NotebookiOSApp.swift
-//  NotebookiOS
-//
-//  Created by Morgan Pritchard on 11/29/26.
-//
-
+import FirebaseCore
 import SwiftUI
-import SwiftData
 
 @main
 struct NotebookiOSApp: App {
-    var sharedModelContainer: ModelContainer = {
-        let schema = Schema([
-            Item.self,
-        ])
-        let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
+    @State private var auth: AuthViewModel
 
-        do {
-            return try ModelContainer(for: schema, configurations: [modelConfiguration])
-        } catch {
-            fatalError("Could not create ModelContainer: \(error)")
-        }
-    }()
+    init() {
+        // Read GoogleService-Info.plist and connect to the Firebase project.
+        // Must run before anything uses Auth, so it happens before AuthViewModel is created.
+        FirebaseApp.configure()
+        _auth = State(initialValue: AuthViewModel())
+    }
 
     var body: some Scene {
         WindowGroup {
             ContentView()
+                .environment(auth) // every view can read it with @Environment(AuthViewModel.self)
         }
-        .modelContainer(sharedModelContainer)
     }
 }

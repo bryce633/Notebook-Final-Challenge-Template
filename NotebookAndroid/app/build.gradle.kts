@@ -1,6 +1,8 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
+    // Reads app/google-services.json so Firebase knows which project to use.
+    alias(libs.plugins.google.services)
 }
 
 android {
@@ -43,5 +45,10 @@ dependencies {
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
+    // Firebase: the BoM picks matching versions, so firebase-auth has no version of its own.
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.auth)
+    // Lets us `await()` Firebase Tasks inside Kotlin coroutines.
+    implementation(libs.kotlinx.coroutines.play.services)
     debugImplementation(libs.androidx.compose.ui.tooling)
 }

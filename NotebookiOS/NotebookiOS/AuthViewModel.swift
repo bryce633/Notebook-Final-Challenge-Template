@@ -45,7 +45,7 @@ final class AuthViewModel {
         return nil
     }
 
-    /// Creates an account and signs the new user in (the listener then shows HomeView).
+    /// Creates an account and signs the new user in (the listener then shows the notes).
     func signUp(email: String, password: String) async throws {
         do {
             _ = try await Auth.auth().createUser(

@@ -23,4 +23,12 @@ keywords = ["jwt"]
 
 [allowlist]
 description = "Files that never hold real secrets"
-paths = ['''\.github/gitleaks\.toml$''']
+# The Firebase client config files ship with the Android and iOS apps; their API key
+# only identifies the project and is not an admin credential.
+paths = [
+  '''\.github/gitleaks\.toml$''',
+  '''^NotebookAndroid/app/google-services\.json$''',
+  '''^NotebookiOS/NotebookiOS/GoogleService-Info\.plist$''',
+]
+# The template's NestJS README badge URL uses the placeholder "?token=abc123def456".
+regexes = ['''^abc123def456$''']

@@ -1,61 +1,19 @@
-//
-//  ContentView.swift
-//  NotebookiOS
-//
-//  Created by Morgan Pritchard on 11/29/26.
-//
-
 import SwiftUI
-import SwiftData
 
+/// Picks the screen from the auth state: login when logged out, home when logged in.
 struct ContentView: View {
-    @Environment(\.modelContext) private var modelContext
-    @Query private var items: [Item]
+    @Environment(AuthViewModel.self) private var auth
 
     var body: some View {
-        NavigationSplitView {
-            List {
-                ForEach(items) { item in
-                    NavigationLink {
-                        Text("Item at \(item.timestamp, format: Date.FormatStyle(date: .numeric, time: .standard))")
-                    } label: {
-                        Text(item.timestamp, format: Date.FormatStyle(date: .numeric, time: .standard))
-                    }
-                }
-                .onDelete(perform: deleteItems)
-            }
-            .toolbar {
-                ToolbarItem(placement: .navigationBarTrailing) {
-                    EditButton()
-                }
-                ToolbarItem {
-                    Button(action: addItem) {
-                        Label("Add Item", systemImage: "plus")
-                    }
-                }
-            }
-        } detail: {
-            Text("Select an item")
-        }
-    }
-
-    private func addItem() {
-        withAnimation {
-            let newItem = Item(timestamp: Date())
-            modelContext.insert(newItem)
-        }
-    }
-
-    private func deleteItems(offsets: IndexSet) {
-        withAnimation {
-            for index in offsets {
-                modelContext.delete(items[index])
+        if auth.isCheckingSession {
+            ProgressView() // Firebase is still restoring a saved session
+        } else if auth.user != nil {
+            HomeView()
+        } else {
+            // NavigationStack lets LoginView open SignUpView and come back.
+            NavigationStack {
+                LoginView()
             }
         }
     }
-}
-
-#Preview {
-    ContentView()
-        .modelContainer(for: Item.self, inMemory: true)
 }

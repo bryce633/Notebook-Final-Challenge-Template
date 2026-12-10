@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -158,7 +159,8 @@ fun NoteEditorScreen(
                 Text("Loading…", color = Color.Gray)
             }
             else -> Column(
-                modifier = pageModifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                // imePadding: shrinks the fields when the keyboard opens, so the text stays above it.
+                modifier = pageModifier.imePadding().padding(horizontal = 16.dp, vertical = 8.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 OutlinedTextField(

@@ -1,0 +1,3 @@
+# Known false positive: the template's NestJS README badge URL contains a
+# placeholder "?token=abc123def456". It is not a real secret.
+d212a68e0a62ce915d67e2528bcbc8f296e8fc25:notebook-nest/README.md:generic-api-key:5

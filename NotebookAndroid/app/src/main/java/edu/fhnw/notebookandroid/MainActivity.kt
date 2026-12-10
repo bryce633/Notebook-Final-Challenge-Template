@@ -19,21 +19,28 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.runtime.collectAsState
 import edu.fhnw.notebookandroid.auth.AuthViewModel
-import edu.fhnw.notebookandroid.auth.HomeScreen
 import edu.fhnw.notebookandroid.auth.LoginScreen
 import edu.fhnw.notebookandroid.auth.SignUpScreen
+import edu.fhnw.notebookandroid.notes.NoteEditorScreen
+import edu.fhnw.notebookandroid.notes.NotesScreen
+import edu.fhnw.notebookandroid.notes.NotesViewModel
 import edu.fhnw.notebookandroid.ui.theme.NotebookAndroidTheme
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
 
 class MainActivity : ComponentActivity() {
     // One AuthViewModel for the app; it survives screen rotation.
     private val authViewModel: AuthViewModel by viewModels()
+    // Holds the notes list; also survives rotation.
+    private val notesViewModel: NotesViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
             NotebookAndroidTheme {
-                // Picks the screen from the auth state: login when logged out, home when logged in.
+                // Picks the screen from the auth state: login when logged out, the notes when logged in.
                 val state by authViewModel.state.collectAsState()
                 // Which logged-out screen to show; rememberSaveable keeps it across screen rotation.
                 var showSignUp by rememberSaveable { mutableStateOf(false) }
@@ -48,7 +55,36 @@ class MainActivity : ComponentActivity() {
                             Modifier.fillMaxSize().padding(innerPadding),
                             contentAlignment = Alignment.Center,
                         ) { CircularProgressIndicator() } // Firebase is still restoring a saved session
-                        user != null -> HomeScreen(user, authViewModel, Modifier.padding(innerPadding))
+                        // The notes screens have their own Scaffold and top bar, which handle the
+                        // system bars themselves, so they don't get innerPadding.
+                        user != null -> {
+                            val navController = rememberNavController()
+                            NavHost(navController, startDestination = "notes") {
+                                composable("notes") {
+                                    NotesScreen(
+                                        user,
+                                        notesViewModel,
+                                        onNewNote = { navController.navigate("notes/new") },
+                                        onOpenNote = { id -> navController.navigate("notes/$id") },
+                                        onLogout = {
+                                            notesViewModel.clear()
+                                            authViewModel.signOut() // MainActivity switches back to LoginScreen
+                                        },
+                                    )
+                                }
+                                composable("notes/new") {
+                                    NoteEditorScreen(user, null, notesViewModel, onDone = { navController.popBackStack() })
+                                }
+                                composable("notes/{id}") { entry ->
+                                    NoteEditorScreen(
+                                        user,
+                                        entry.arguments?.getString("id"),
+                                        notesViewModel,
+                                        onDone = { navController.popBackStack() },
+                                    )
+                                }
+                            }
+                        }
                         showSignUp -> SignUpScreen(
                             authViewModel,
                             onBackToLogin = { showSignUp = false },

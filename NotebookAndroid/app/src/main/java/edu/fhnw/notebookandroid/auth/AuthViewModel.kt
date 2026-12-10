@@ -56,7 +56,7 @@ class AuthViewModel : ViewModel() {
         }
 
     /**
-     * Creates an account and signs the new user in (the listener then shows HomeScreen).
+     * Creates an account and signs the new user in (the listener then shows the notes).
      * Returns null on success, or a message the sign-up screen can show.
      */
     suspend fun signUp(email: String, password: String): String? =

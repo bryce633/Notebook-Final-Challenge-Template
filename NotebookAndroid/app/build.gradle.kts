@@ -45,6 +45,8 @@ dependencies {
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
+    // Moves between the notes list and the editor (routes notes, notes/new, notes/{id}).
+    implementation(libs.androidx.navigation.compose)
     // Firebase: the BoM picks matching versions, so firebase-auth has no version of its own.
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.auth)

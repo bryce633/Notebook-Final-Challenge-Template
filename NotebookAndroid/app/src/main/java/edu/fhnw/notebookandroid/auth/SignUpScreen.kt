@@ -60,7 +60,7 @@ fun SignUpScreen(authViewModel: AuthViewModel, onBackToLogin: () -> Unit, modifi
         errorMessage = null
         isLoading = true
         scope.launch {
-            // No navigation needed: Firebase signs the new user in and MainActivity shows HomeScreen.
+            // No navigation needed: Firebase signs the new user in and MainActivity shows the notes.
             errorMessage = authViewModel.signUp(email, password)
             isLoading = false
         }

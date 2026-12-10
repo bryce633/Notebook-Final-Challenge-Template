@@ -125,7 +125,7 @@ struct SignUpView: View {
         isLoading = true
         do {
             try await auth.signUp(email: email, password: password)
-            // No navigation needed: Firebase signs the new user in and ContentView shows HomeView.
+            // No navigation needed: Firebase signs the new user in and ContentView shows the notes.
         } catch {
             errorMessage = error.localizedDescription
         }

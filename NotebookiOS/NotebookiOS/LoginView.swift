@@ -114,7 +114,7 @@ struct LoginView: View {
         isLoading = true
         do {
             try await auth.signIn(email: email, password: password)
-            // No navigation needed: ContentView switches to HomeView when auth.user is set.
+            // No navigation needed: ContentView switches to the notes when auth.user is set.
         } catch {
             errorMessage = error.localizedDescription
         }

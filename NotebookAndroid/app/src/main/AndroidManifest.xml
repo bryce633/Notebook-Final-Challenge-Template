@@ -4,6 +4,9 @@
 
     <!-- Needed to talk to Firebase and the NestJS API. -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Android 17+ (API 37): needed to reach local addresses such as 10.0.2.2, where the
+         NestJS API runs in development. A runtime permission: NotesScreen asks for it. -->
+    <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
 
     <application
         android:allowBackup="true"

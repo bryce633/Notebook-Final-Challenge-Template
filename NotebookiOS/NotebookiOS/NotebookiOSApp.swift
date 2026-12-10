@@ -4,6 +4,7 @@ import SwiftUI
 @main
 struct NotebookiOSApp: App {
     @State private var auth: AuthViewModel
+    @State private var notesViewModel = NotesViewModel()
 
     init() {
         // Read GoogleService-Info.plist and connect to the Firebase project.
@@ -16,6 +17,7 @@ struct NotebookiOSApp: App {
         WindowGroup {
             ContentView()
                 .environment(auth) // every view can read it with @Environment(AuthViewModel.self)
+                .environment(notesViewModel) // and the notes with @Environment(NotesViewModel.self)
         }
     }
 }

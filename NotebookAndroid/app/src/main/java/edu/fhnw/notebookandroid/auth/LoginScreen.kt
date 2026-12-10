@@ -58,7 +58,7 @@ fun LoginScreen(authViewModel: AuthViewModel, onCreateAccount: () -> Unit, modif
         errorMessage = null
         isLoading = true
         scope.launch {
-            // No navigation needed: MainActivity switches to HomeScreen when the user is set.
+            // No navigation needed: MainActivity switches to the notes when the user is set.
             errorMessage = authViewModel.signIn(email, password)
             isLoading = false
         }

@@ -96,10 +96,12 @@ struct LoginView: View {
                 HStack(spacing: 4) {
                     Text("No account yet?")
                         .foregroundStyle(.secondary)
-                    // Registration is the next checklist item; this button does nothing yet.
-                    Button("Create one") {}
-                        .foregroundStyle(brand)
-                        .underline()
+                    // Opens SignUpView; ContentView's NavigationStack gives it a back button.
+                    NavigationLink("Create one") {
+                        SignUpView()
+                    }
+                    .foregroundStyle(brand)
+                    .underline()
                 }
                 .frame(maxWidth: .infinity)
             }

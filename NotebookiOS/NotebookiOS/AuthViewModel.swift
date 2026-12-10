@@ -34,6 +34,29 @@ final class AuthViewModel {
         }
     }
 
+    /// Checks the sign-up form before calling Firebase. Returns a message, or nil if it's valid.
+    static func validateSignUp(email: String, password: String, confirmPassword: String) -> String? {
+        let trimmed = email.trimmingCharacters(in: .whitespaces)
+        if trimmed.range(of: #"^[^\s@]+@[^\s@]+\.[^\s@]+$"#, options: .regularExpression) == nil {
+            return "Enter a valid email address."
+        }
+        if password.count < 6 { return "Password must be at least 6 characters." }
+        if password != confirmPassword { return "Passwords don't match." }
+        return nil
+    }
+
+    /// Creates an account and signs the new user in (the listener then shows HomeView).
+    func signUp(email: String, password: String) async throws {
+        do {
+            _ = try await Auth.auth().createUser(
+                withEmail: email.trimmingCharacters(in: .whitespaces),
+                password: password
+            )
+        } catch {
+            throw AuthMessageError(message: Self.signUpErrorMessage(error))
+        }
+    }
+
     func signOut() {
         // The listener above sees the change and sets user to nil.
         try? Auth.auth().signOut()
@@ -46,6 +69,26 @@ final class AuthViewModel {
             return "Wrong email or password."
         case .invalidEmail:
             return "Enter a valid email address."
+        case .tooManyRequests:
+            return "Too many attempts. Try again in a few minutes."
+        case .networkError:
+            return "Can't connect. Check your internet connection."
+        default:
+            return "Something went wrong. Please try again."
+        }
+    }
+}
+
+extension AuthViewModel {
+    /// Sign-up specific Firebase errors (same wording as the web app).
+    fileprivate static func signUpErrorMessage(_ error: Error) -> String {
+        switch AuthErrorCode(rawValue: (error as NSError).code) {
+        case .emailAlreadyInUse:
+            return "An account with this email already exists."
+        case .invalidEmail:
+            return "Enter a valid email address."
+        case .weakPassword:
+            return "Password must be at least 6 characters."
         case .tooManyRequests:
             return "Too many attempts. Try again in a few minutes."
         case .networkError:

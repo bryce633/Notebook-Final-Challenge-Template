@@ -46,7 +46,7 @@ val Brand = Color(0xFF3B4BD8)
 
 /** Email + password login screen. */
 @Composable
-fun LoginScreen(authViewModel: AuthViewModel, modifier: Modifier = Modifier) {
+fun LoginScreen(authViewModel: AuthViewModel, onCreateAccount: () -> Unit, modifier: Modifier = Modifier) {
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     var showPassword by remember { mutableStateOf(false) }
@@ -133,8 +133,8 @@ fun LoginScreen(authViewModel: AuthViewModel, modifier: Modifier = Modifier) {
             modifier = Modifier.fillMaxWidth(),
         ) {
             Text("No account yet?", color = Color.Gray)
-            // Registration is the next checklist item; this button does nothing yet.
-            TextButton(onClick = {}) {
+            // MainActivity swaps this screen for SignUpScreen.
+            TextButton(onClick = onCreateAccount) {
                 Text("Create one", color = Brand, textDecoration = TextDecoration.Underline)
             }
         }

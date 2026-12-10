@@ -10,7 +10,10 @@ struct ContentView: View {
         } else if auth.user != nil {
             HomeView()
         } else {
-            LoginView()
+            // NavigationStack lets LoginView open SignUpView and come back.
+            NavigationStack {
+                LoginView()
+            }
         }
     }
 }

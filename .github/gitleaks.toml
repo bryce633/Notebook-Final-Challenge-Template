@@ -24,3 +24,5 @@ keywords = ["jwt"]
 [allowlist]
 description = "Files that never hold real secrets"
 paths = ['''\.github/gitleaks\.toml$''']
+# The template's NestJS README badge URL uses the placeholder "?token=abc123def456".
+regexes = ['''^abc123def456$''']

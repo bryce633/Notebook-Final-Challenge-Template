@@ -21,6 +21,15 @@ keywords = ["jwt"]
   paths = ['''(^|/)\.env\.(example|sample)$''']
   regexes = ['''process\.env''', '''(?i)change[-_]?me''', '''(?i)your[-_]?secret''']
 
+# Built-in rule: Google API keys. The Firebase client config files are meant to ship
+# with the apps, so their API key is allowed there and still caught everywhere else.
+[[rules]]
+id = "gcp-api-key"
+
+  [rules.allowlist]
+  description = "Firebase client config files for the Android and iOS apps"
+  paths = ['''^NotebookAndroid/app/google-services\.json$''', '''^NotebookiOS/NotebookiOS/GoogleService-Info\.plist$''']
+
 [allowlist]
 description = "Files that never hold real secrets"
 paths = ['''\.github/gitleaks\.toml$''']

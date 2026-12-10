@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "26765600436",
+    "project_id": "pocket-notebook-776e4",
+    "storage_bucket": "pocket-notebook-776e4.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:26765600436:android:560556c03f9b3b03a259e1",
+        "android_client_info": {
+          "package_name": "edu.fhnw.notebookandroid"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAQmpMGiyX_AJM1QLDPdMhni5NJ9HB1U28"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -6,6 +6,7 @@ import { migrate } from 'drizzle-orm/node-postgres/migrator';
 import { cert, getApps, initializeApp } from 'firebase-admin/app';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
+import { NotesModule } from './notes/notes.module.js';
 
 // Load notebook-nest/.env into process.env when the file exists.
 // On a host without a .env file, the variables are expected to be set already.
@@ -52,6 +53,7 @@ if (!databaseUrl) {
         return { db };
       },
     }),
+    NotesModule,
   ],
   controllers: [AppController],
   providers: [AppService],
